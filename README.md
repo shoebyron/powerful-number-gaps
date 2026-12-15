@@ -8,11 +8,11 @@ A positive integer is powerful if every prime dividing it occurs at least twice.
 
 ## Main result
 
-Write $D=(y-x)(z-y)(z-x)$ and $Q=\operatorname{lcm}(y-x,z-y,z-x)$. Using the integer tuple estimate in [Alpöge–Anonymous–Claude, project 02](https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html), we obtain, for every $\varepsilon>0$,
+Write $D=(y-x)(z-y)(z-x)$ and $Q=\mathrm{lcm}(y-x,z-y,z-x)$. Using the integer tuple estimate in [Alpöge–Anonymous–Claude, project 02](https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html), we obtain, for every $\varepsilon>0$,
 
 $$
 (yz/x)^{1-\varepsilon}\ll_{\varepsilon}
-\gcd(x,y,z)\operatorname{rad}(D)^2\le Q^2.
+\gcd(x,y,z)\mathrm{rad}(D)^2\le Q^2.
 $$
 
 In particular,
