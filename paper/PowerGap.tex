@@ -23,7 +23,7 @@
 \subjclass[2020]{Primary 11N25, 11D72}
 \keywords{Powerful integers, squarefull numbers, radicals, arithmetic progressions, Lean}
 \begin{abstract}
-Let $Q$ be the least common multiple of the three positive differences of powerful integers $x<y<z$. Using the integer tuple estimate in the Alp\"oge--Anonymous--Claude development, we obtain $Q\gg_\eps x^{1/2-\eps}$ uniformly in the two gaps. A construction of van Doorn shows that the supremum of admissible exponents is $1/2$. We prove a stronger inequality involving the radical of the gap product and deduce $z-x\gg_\eps x^{1/6-\eps}$. For $k$ terms the analogous LCM exponent is at least $(k-2)/(k-1)$ up to an arbitrary loss. The accompanying Lean development checks the triple bounds from the upstream proposition and checks the optimality obstruction independently.
+Let $Q$ be the least common multiple of the three positive differences of powerful integers $x<y<z$. Using the integer tuple estimate in the Alp\"oge--Anonymous--Claude development, we obtain $Q\gg_\eps x^{1/2-\eps}$ uniformly in the two gaps. A construction of van Doorn shows that the supremum of admissible exponents is $1/2$. We prove a stronger inequality involving the radical of the gap product and deduce $z-x\gg_\eps x^{1/6-\eps}$. For $k$ terms the analogous LCM exponent is at least $(k-2)/(k-1)$ up to an arbitrary loss. The accompanying Lean development checks the triple bounds using the upstream proof and checks the optimality obstruction independently.
 \end{abstract}
 \maketitle
 
@@ -218,7 +218,7 @@ The Lean project uses Lean 4.34.1. The relevant proposition in \cite{AAC} is \te
 
 \begin{itemize}
 \item The primitive marks, arithmetic divisibilities and obstruction to larger LCM exponents have been checked without the upstream tuple estimate.
-\item The Lean application checks Theorem~\ref{main}'s lower bounds and Corollary~\ref{gap} with the upstream proposition as an explicit premise. The linkage file applies its proof term. No completed local replay of that linkage is claimed.
+\item The Lean application checks Theorem~\ref{main}'s lower bounds and Corollary~\ref{gap} using \texttt{v178587} directly. End-to-end replay passed on 15 December 2026.
 \item Theorem~\ref{long}, the diameter examples and the other literature comparisons are arguments on paper. The comparison with the catalog \cite{FC} is by inspection of the statements.
 \end{itemize}
 

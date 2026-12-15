@@ -33,6 +33,43 @@ theorem linked_polynomial_gap :
       Nat.nth Powerful (k + 2) - Nat.nth Powerful k > (Nat.nth Powerful k : ℝ) ^ c :=
   polynomial_gap_from_lines v178587
 
+/- Check the exact tuple clause, the two-sided estimate in the note and
+the strict gap with the catalog predicate expanded at all occurrences. -/
+theorem tuple_statement (s d : ℕ) (hd : d ≤ s)
+    (t : Fin d → ℤ) (hi : Function.Injective t)
+    (hg : (Finset.univ.gcd fun p : Fin d × Fin d => t p.1 - t p.2) = 1)
+    (i j : Fin d) :
+    |(t i : ℝ) - t j| ≤ (ack 16 (s+5) : ℝ) *
+      (∏ p ∈ (∏ a, ∏ b ∈ Finset.Ioi a, (t a - t b)).natAbs.primeFactors, (p : ℝ)) ^
+        (1 + 1 / ((s : ℝ) + 1)) :=
+  (v178587 s d hd).2.2.1 t hi hg i j
+
+theorem combined_statement (ε : ℝ) (he : 0 < ε) :
+    ∃ C : ℝ, 0 < C ∧ ∀ x y z : ℕ, 0 < x → x < y → y < z →
+      Powerful x → Powerful y → Powerful z →
+      C * ((y : ℝ)*z/x) ^ (1 - ε) ≤ (weight x y z : ℝ) ∧
+      (weight x y z : ℝ) ≤ (Q x y z : ℝ) ^ 2 := by
+  obtain ⟨C,hC,h⟩ := linked_refined ε he
+  refine ⟨C,hC,?_⟩
+  intro x y z hx hy hz px py pz
+  refine ⟨h x y z hx hy hz px py pz, ?_⟩
+  have q := Nat.le_of_dvd (pow_pos (q_pos hy hz) 2) (weight_dvd hx hy hz px py pz)
+  exact_mod_cast q
+
+theorem unfolded_catalog :
+    ∃ (c : ℝ) (_h : c > 0), ∀ k : ℕ,
+      (Nat.nth (fun n => ∀ p ∈ n.primeFactors, p ^ 2 ∣ n) (k+2) : ℝ) -
+      (Nat.nth (fun n => ∀ p ∈ n.primeFactors, p ^ 2 ∣ n) k : ℝ) >
+      (Nat.nth (fun n => ∀ p ∈ n.primeFactors, p ^ 2 ∣ n) k : ℝ) ^ c :=
+  linked_polynomial_gap
+
+#check tuple_statement
+#print axioms tuple_statement
+#check combined_statement
+#print axioms combined_statement
+#check unfolded_catalog
+#print axioms unfolded_catalog
+
 #check v178587
 #print axioms v178587
 #check linked_four_points

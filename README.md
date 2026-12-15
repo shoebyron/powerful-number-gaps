@@ -32,8 +32,8 @@ The paper also treats arbitrary fixed tuple lengths. Its polynomial two-step gap
 | --- | --- |
 | Prime valuations, primitive tuple, radical divisibilities | Checked independently of the external estimate |
 | Pell construction and exclusion of every larger LCM exponent | Checked independently of the external estimate |
-| Triple bounds and strict polynomial gap | Checked from the explicit upstream proposition `v531393` |
-| Link to upstream proof `v178587` | Source supplied. End-to-end replay pending |
+| Triple bounds and strict polynomial gap | [Checked end-to-end](lean/RESULTS.md) via `v178587 : v531393` |
+| Link to upstream proof `v178587` | End-to-end replay passed on 15 December 2026. |
 | Longer tuples and literature comparisons | Paper arguments |
 
 The [audit report](audit/AUDIT_REPORT.md) explains the scope. No claim of priority or complete formal certification is made.
@@ -49,7 +49,17 @@ lake build PowerGap
 lake env lean Check.lean
 ```
 
-The core requires Mathlib and its dependencies. To check the bridge or attempt the full integer proof linkage, follow [the upstream instructions](lean/VERIFICATION.md). The external project and build caches are excluded.
+`lake exe cache get` retrieves the Mathlib cache for a fresh environment. The core requires no project 02 sources. To check the complete proof, stage the sources under `lean/Vendor/` as described in [VERIFICATION.md](lean/VERIFICATION.md), then run from `lean/`
+
+```sh
+lake build SharpBridge
+lake build P.M13580
+lake env lean LineReplay.lean
+```
+
+Expect exit code 0 and only the standard axioms listed in [RESULTS.md](lean/RESULTS.md). For limited-memory machines use one Lean thread. See [verification details](lean/VERIFICATION.md) for the tested environment, integrity checks, licenses and reproduction limits.
+
+The external project and build caches are excluded.
 
 To typeset the paper, run `pdflatex PowerGap.tex` three times inside `paper/`. To check the distributed files on Linux, run `sha256sum -c SHA256SUMS` from the root before rebuilding.
 
