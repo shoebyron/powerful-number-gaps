@@ -1,0 +1,13 @@
+.lake/
+Vendor/
+*.olean*
+*.ilean
+*.trace
+*.log
+*.tmp
+*.c
+*.o
+*.exe
+*.zip
+*.gz
+.env*

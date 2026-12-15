@@ -1,0 +1,8 @@
+# Sources and credits
+
+- [Alpöge–Anonymous–Claude, project 02](https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html). The integer tuple estimate is the external input. The Lake configuration and dependency manifest derive from this project. The package identifier remains `project02` for reproducibility. The proof sources are retrieved separately. Andrew Sutherland’s verification page concerns the upstream statements.
+- [Formal Conjectures, problem 364](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/364.lean) and [Nat.Full](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Data/Nat/Full.lean). Copyright 2025 The Formal Conjectures Authors, [Apache License 2.0](Apache-2.0.txt). The local predicate specializes the prime-factor convention to exponent two. The polynomial-gap target uses that local predicate and has a separate proof.
+- [Van Doorn, Theorem 1 and Section 3.2](https://arxiv.org/abs/2605.06697). The Pell construction is due to van Doorn. The Lean implementation proves the corresponding obstruction for the gap LCM.
+- [Chan](https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf), [Bajpai, Bennett and Chan](https://arxiv.org/abs/2302.03113), [Granville](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf) and [OpenAI](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex) supply comparisons and alternative inputs as specified in the paper.
+
+The MIT license covers original Excession material. The repository does not redistribute the upstream proof tree, Mathlib or compiled dependency caches. See the respective projects for their license terms.

@@ -1,0 +1,52 @@
+name = "project02"
+defaultTargets = ["PowerGap"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Main"
+srcDir = "Vendor/src"
+globs = ["Main"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Main2"
+srcDir = "Vendor/src"
+globs = ["Main2"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Statements"
+srcDir = "Vendor/src"
+globs = ["Statements.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "P"
+srcDir = "Vendor/src"
+globs = ["P.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Q"
+srcDir = "Vendor/src"
+globs = ["Q.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "R"
+srcDir = "Vendor/src"
+globs = ["R.+"]
+
+
+[[lean_lib]]
+name = "PowerGap"
+
+[[lean_lib]]
+name = "SharpBridge"
+
+[[lean_lib]]
+name = "Replay"

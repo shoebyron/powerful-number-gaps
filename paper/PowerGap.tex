@@ -1,0 +1,247 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.18in,letterpaper]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Radicals and optimal LCM bounds for gaps between powerful integers},pdfauthor={Excession}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title[Radicals and gaps between powerful integers]{Radicals and optimal LCM bounds for gaps between powerful integers}
+\author{Excession}
+\urladdr{https://exsn.org}
+\date{December 2026}
+\subjclass[2020]{Primary 11N25, 11D72}
+\keywords{Powerful integers, squarefull numbers, radicals, arithmetic progressions, Lean}
+\begin{abstract}
+Let $Q$ be the least common multiple of the three positive differences of powerful integers $x<y<z$. Using the integer tuple estimate in the Alp\"oge--Anonymous--Claude development, we obtain $Q\gg_\eps x^{1/2-\eps}$ uniformly in the two gaps. A construction of van Doorn shows that the supremum of admissible exponents is $1/2$. We prove a stronger inequality involving the radical of the gap product and deduce $z-x\gg_\eps x^{1/6-\eps}$. For $k$ terms the analogous LCM exponent is at least $(k-2)/(k-1)$ up to an arbitrary loss. The accompanying Lean development checks the triple bounds from the upstream proposition and checks the optimality obstruction independently.
+\end{abstract}
+\maketitle
+
+\section{The uniform bound}
+
+A positive integer is \emph{powerful} if $p\mid n$ implies $p^2\mid n$ for every prime $p$. Let $\rad(n)$ denote the product of the distinct primes dividing $n$. For positive integers $x<y<z$ write
+\[
+ a=y-x,\quad b=z-y,\quad D=ab(a+b),\quad Q=\lcm(a,b,a+b).
+\]
+When $a=b$, we have $Q=2a$. Chan \cite[Theorem 7]{Chan} obtained the critical exponent $1/2$ for the common difference of three powerful terms in arithmetic progression under $abc$. We allow the ratio $a/b$ to vary with the triple.
+
+\begin{theorem}\label{main}
+Assume the integer tuple estimate \eqref{input}. For powerful $x<y<z$ and every $\eps>0$, writing $m=\gcd(x,y,z)$, we have
+\begin{equation}\label{radical}
+ (yz/x)^{1-\eps}\ll_\eps m\rad(D)^2\le Q^2.
+\end{equation}
+In particular,
+\[
+ Q\gg_\eps x^{1/2-\eps},\qquad z-x\gg_\eps x^{1/6-\eps}.
+\]
+All constants are independent of the gap pattern. The supremum of uniform lower exponents for $Q$ is $1/2$.
+\end{theorem}
+
+The factor $m$ matters. For $(x,y,z)=2^j(1,4,9)$, $j\ge2$, the support of $D$ is fixed, whereas $yz/x=36\cdot2^j$ and $m=2^j$. Replacing $m$ by $m^\theta$ for any fixed $\theta<1$ would contradict \eqref{radical} for sufficiently small $\eps$.
+
+\newpage
+\section{Reciprocal marks and prime valuations}
+
+\subsection*{External input}
+For integers $2\le d\le s$, let $t_0,\ldots,t_{d-1}$ be distinct integers whose differences have gcd one. We use the following component of the line estimates in project 02 of Alp\"oge--Anonymous--Claude \cite{AAC}. For each $i,j$,
+\begin{equation}\label{input}
+ |t_i-t_j|\le A_s\rad\left(\prod_{u<v}|t_u-t_v|\right)^{1+1/(s+1)}.
+\end{equation}
+Only the dependence of $A_s$ on $s$ matters here. The supplied constant is $\operatorname{ack}(16,s+5)$ in the upstream convention. Section~\ref{formal} identifies the precise formal input.
+
+\begin{lemma}\label{marks}
+Put $g=\gcd(xy,xz,yz)$ and $R=\rad(xyzD)$. For any positive $x<y<z$, \eqref{input} implies
+\begin{equation}\label{line}
+ yz/g\le A_s R^{1+1/(s+1)}\qquad(s\ge4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Scale the reciprocals of the three integers by $xyz/g$ and adjoin zero. The resulting marks in increasing order are
+\[
+ 0,\quad xy/g,\quad xz/g,\quad yz/g.
+\]
+The differences from zero have gcd one. Multiplying all six positive differences by $g$ gives
+\[
+ xy,\quad xz,\quad yz,\quad x(z-y),\quad y(z-x),\quad z(y-x).
+\]
+Every prime in their normalized differences therefore divides $xyzD$. Apply \eqref{input} to the extreme marks.
+\end{proof}
+
+\begin{lemma}\label{valuation}
+For powerful $x<y<z$,
+\[
+ g^2 R^2\mid xyz\,m\rad(D)^2\mid xyz Q^2.
+\]
+\end{lemma}
+\begin{proof}
+Fix $p$ and order the three valuations as $u\le v\le w$. Then $v_p(g)=u+v$ and $v_p(m)=u$. If $p\mid D$, the first divisibility follows from
+\[
+ 2(u+v)+2\le u+v+w+u+2.
+\]
+If $p\nmid D$, at most one input is divisible by $p$, and any positive valuation is at least two. For the second divisibility, every prime of $D$ divides $Q$, and $m\mid Q$. When $u>0$ we have $u\ge2$, so $u+2\le2u$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds]
+Set $T=yz/x$ and $q=(s+1)/(s+2)$. Raise \eqref{line} to $2q$ and use Lemma~\ref{valuation} to obtain
+\[
+ m\rad(D)^2\ge A_s^{-2q}g^{2-2q}T^{2q-1}x^{2q-2}
+ \ge A_s^{-2q}T^{4q-3},
+\]
+since $1\le x\le T$. Choose $s\ge4$ with $4/(s+2)\le\eps$. This proves \eqref{radical}. Taking a square root with loss $2\eps$ gives the LCM bound for $0<\eps<1/2$. Use $Q\le D\le(z-x)^3$ with loss $3\eps$ in the LCM bound for the diameter. Larger losses follow by monotonicity.
+\end{proof}
+
+\newpage
+\section{Sharpness and the two-step gap}
+
+\begin{proposition}\label{sharp}
+Without any height estimate, there are powerful triples with unbounded $x$ and $Q=4\sqrt{x}+2$.
+\end{proposition}
+\begin{proof}
+Use van Doorn's progression \cite[Theorem 1 and \S3.2]{Doorn}. Starting with $(u,v)=(11427,617)$ on $u^2-343v^2=2$, multiply $u+v\sqrt{343}$ repeatedly by
+\[
+ 130576328+7050459\sqrt{343}.
+\]
+This unit has norm one and the first coordinate increases without bound. Put $n=u-2$. The three integers
+\[
+ n^2,\qquad(n+1)^2,\qquad343v^2=n^2+4n+2
+\]
+are powerful and have successive differences $2n+1$. Thus $Q=4n+2$.
+\end{proof}
+
+For every $\eta>0$, these examples give $Q/x^{1/2+\eta}\to0$. Together with the lower bound this proves the supremum assertion in Theorem~\ref{main}. It leaves open whether $Q\gg\sqrt{x}$ holds with no loss.
+
+\begin{corollary}\label{gap}
+Assume \eqref{input}. If $n_j$ lists the positive powerful integers in increasing order, some $c>0$ satisfies
+\[
+ n_{j+2}-n_j> n_j^c
+\]
+at every index.
+\end{corollary}
+\begin{proof}
+Take three successive terms $x,y,z$ and put $H=z-x\ge2$. The LCM bound with $\eps=1/4$ gives $\log x\le 12\log H+4B$ for a fixed $B\ge0$. Taking
+\[
+ c=\frac{\log 2}{13\log 2+4B}
+\]
+gives $c\log x<\log H$. If the enumeration includes zero as in \cite{FC}, the extra initial index follows from $0^c=0$.
+\end{proof}
+
+This answers the spacing question posed by Erd\H os \cite[p.~31]{Erdos} under \eqref{input}. It permits finitely many triples of consecutive integers. The existence of even one such triple, the main question in problem 364, remains unresolved by this argument.
+
+\subsection*{The diameter exponent}
+If one gap equals one, then $Q\le H^2$, giving $H\gg_\eps x^{1/4-\eps}$. For arbitrary gaps, the exponent $1/6$ has no matching construction here. A simultaneous approximation argument gives an upper limit of $1/4$ for any uniform diameter exponent. Partition the unit square into $L^2$ equal squares and consider the fractional parts of $j(1/\sqrt8,1/\sqrt{27})$, $0\le j\le L^2$. Two belong to one square. Subtraction gives $1\le r\le L^2$ and integers $a',b'$ approximating $r/\sqrt8,r/\sqrt{27}$ within $1/L\le1/\sqrt r$. Irrationality forces unbounded $r$. The powerful integers $r^2,8(a')^2,27(b')^2$ eventually lie in distinct square classes and differ by $O(\sqrt r)$, while their minimum is asymptotic to $r^2$.
+
+\newpage
+\section{Longer tuples}
+
+\begin{theorem}\label{long}
+Assume \eqref{input}. Let $k\ge3$ and let $x_1<\dots<x_k$ be positive powerful integers. Put $P=\prod_i x_i$ and let $D,Q$ be the product and the least common multiple, respectively, of all positive pairwise differences. Let $M$ be the gcd of the products of $k-2$ distinct terms. Then
+\[
+ (P/x_1^2)^{1-\eps}\ll_{k,\eps} M\rad(D)^2\le Q^{k-1}.
+\]
+In particular $Q\gg_{k,\eps}x_1^{(k-2)/(k-1)-\eps}$.
+\end{theorem}
+
+\begin{proof}
+Take the marks $0$ and $P/x_i$ divided by $g=\gcd_i(P/x_i)$. Each unscaled difference between nonzero marks has absolute value
+\[
+ \frac{P}{x_ix_j}|x_i-x_j|.
+\]
+Thus $R=\rad(PD)$ contains every prime of the normalized differences, and for $s\ge k+1$ we have $P/(x_1g)\le A_s R^{1+1/(s+1)}$.
+
+At each prime $p$ let $S$ be the sum of the valuations of the $x_i$, and let $v\le w$ be the two largest valuations. We have $v_p(g)=S-w$ and $v_p(M)=S-v-w$. If $p\mid D$, use $2(S-w)\le S+(S-v-w)$. Otherwise at most one valuation is positive and any such valuation is at least two. Hence $g^2R^2\mid PM\rad(D)^2$.
+
+The difference of the two terms with largest valuations shows that $v_p(Q)\ge v$. If $v>0$, then $v\ge2$ and
+\[
+ S-v-w+2\le(k-2)v+2\le(k-1)v.
+\]
+If $v=0$, only the radical can contribute and $k-1\ge2$. This proves the upper divisibility. Setting $T=P/x_1^2\ge x_1^{k-2}$ in the last calculation of Section~2 gives $M\rad(D)^2\ge A_s^{-2q}T^{4q-3}$. Taking $s$ sufficiently large gives both assertions.
+\end{proof}
+
+\subsection*{Arithmetic progressions}
+For $x_i=N+(i-1)d$ we have $Q=d\,\lcm(1,\ldots,k-1)$. Under \eqref{input} we obtain $d\gg_{k,\eps} N^{(k-2)/(k-1)-\eps}$. For comparison, Bajpai, Bennett and Chan \cite[Theorem 1.1, (1.6)]{BBC} give, under $abc$, the exponent $3(k-2)/(4k-6)$ up to an arbitrary loss for powerful terms. Here $k$ denotes the length and their fullness parameter is two.
+\[
+\begin{array}{c|cccc}
+ k&3&4&5&6\\ \hline
+ \text{Equation (1.6) of \cite{BBC}}&1/2&3/5&9/14&2/3\\
+ \text{Theorem \ref{long}}&1/2&2/3&3/4&4/5
+\end{array}
+\]
+The comparison concerns these two bounds. For fixed progressions the latter exponent also follows by the classical fixed-form argument below.
+
+\newpage
+\section{Fixed patterns and moving forms}
+
+\subsection*{Fixed patterns}
+Granville's fixed-form consequence of $abc$ \cite[Theorem 5]{Granville} suffices to deduce the preceding progression exponent. Let $t=\gcd(N,d)$ and suppose $d\le N$, since larger $d$ satisfy the bound immediately. Apply that estimate to the squarefree binary form
+\[
+ Y\prod_{i=0}^{k-1}(X+iY)
+\]
+at the coprime pair $(N/t,d/t)$. For every prime with $p^e\Vert t$, the sum of the valuations of the terms is at least $k\max(2,e)\ge(k-1)e+2$. At other primes any positive valuation of an input is at least two. Thus
+\[
+ \rad(P/t^k)\le \sqrt{P}/t^{(k-1)/2}.
+\]
+Including the factor $d/t$ and using $P\ll_k N^k$ yields
+\[
+ (N/t)^{k-1-\eta}\ll_{k,\eta} N^{k/2}d/t^{(k+1)/2}.
+\]
+Consequently $N^{k/2-1-\eta}\ll_{k,\eta}d\,t^{(k-3)/2-\eta}\le d^{(k-1)/2}$. This gives the stated exponent for every positive loss. The same argument works for any fixed set of distinct nonnegative shifts including zero, with a constant depending on the shifts. Theorem~\ref{long} allows the pattern to vary.
+
+\subsection*{A second route to polynomial spacing}
+Granville \cite[Theorem 7]{Granville} obtained divergence of the two-step gap under $abc$. The moving binary forms estimate of OpenAI \cite[Theorem B]{OpenAI} also gives a short deduction of a positive power. Suppose $H=z-x\le x$ and put $a=y-x$. Evaluate
+\[
+ F(X,Y)=XY(X+aY)(X+HY)
+\]
+at $(x:1)$. The coefficient vector and the point are primitive. Thus the truncated contact sum over $\mathbb Q$ counts each prime dividing $xyz$ once, even when roots coincide after reduction. It is
+\[
+ \log\rad(xyz)\le\tfrac32\log x+\log 2.
+\]
+The coefficient height is $\log\max(1,a+H,aH)\le2\log H$. Taking loss $1/4$ in that estimate gives
+\[
+ \tfrac14\log x\le\log 2+C(1+2\log H)
+\]
+for an absolute $C$. Since $H\ge2$, decreasing the power slightly gives a strict polynomial gap. The case $H>x$ is immediate. This application leaves the multiplier of $\log H$ unspecified. The reciprocal marks in Lemma~\ref{marks} instead encode the changing gaps through their prime support.
+
+\newpage
+\section{Formal verification}\label{formal}
+
+The Lean project uses Lean 4.34.1. The relevant proposition in \cite{AAC} is \texttt{v531393} in namespace \texttt{w439130.w705092}. In module \texttt{P.M02339}, the component selected by \texttt{(h s 4 hs).2.2.1} for a proof $h$ of that proposition gives the input to Lemma~\ref{marks}. The development identifies \texttt{v178587} in \texttt{P.M13580} as the upstream proof. The following distinctions apply to this edition.
+
+\begin{itemize}
+\item The primitive marks, arithmetic divisibilities and obstruction to larger LCM exponents have been checked without the upstream tuple estimate.
+\item The Lean application checks Theorem~\ref{main}'s lower bounds and Corollary~\ref{gap} with the upstream proposition as an explicit premise. The linkage file applies its proof term. No completed local replay of that linkage is claimed.
+\item Theorem~\ref{long}, the diameter examples and the other literature comparisons are arguments on paper. The comparison with the catalog \cite{FC} is by inspection of the statements.
+\end{itemize}
+
+The independent verification record \cite{AAC} concerns the upstream target. The internal lemma used here and the specialization to powerful integers have separate verification scopes. The repository records the exact commands, assumptions and axiom reports.
+
+\subsection*{Use of AI tools}
+AI systems assisted with finding the application, writing the proofs, developing and reviewing the Lean code, searching the literature and preparing this paper. The external mathematical inputs and the construction in Proposition~\ref{sharp} are credited to their sources.
+
+\begin{thebibliography}{BBC}
+\bibitem[AAC]{AAC} L. Alp\"oge, Anonymous and Claude,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html}{Project 02, Lean sources and verification record}, hosted by A. Sutherland, MIT, December 2026.
+\bibitem[BBC]{BBC} P. Bajpai, M. A. Bennett and T. H. Chan,
+\href{https://doi.org/10.1142/S1793042124500027}{Arithmetic progressions in squarefull numbers}, Int. J. Number Theory. \href{https://arxiv.org/abs/2302.03113}{arXiv:2302.03113}.
+\bibitem[C]{Chan} T. H. Chan,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{Arithmetic progressions among powerful numbers}, J. Integer Seq. \textbf{26} (2023), Article 23.1.1.
+\bibitem[D]{Doorn} W. van Doorn, \href{https://arxiv.org/abs/2605.06697}{Three-term arithmetic progressions of consecutive powerful numbers}, arXiv:2605.06697 (2026).
+\bibitem[E]{Erdos} P. Erd\H os,
+\href{https://www.renyi.hu/~p_erdos/1976-39.pdf}{Problems and results on number theoretic properties of consecutive integers and related questions}, 1976, p.~31.
+\bibitem[FC]{FC} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/364.lean}{Formal Conjectures, Erd\H os problem 364}, strong variant.
+\bibitem[G]{Granville} A. Granville,
+\href{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf}{ABC allows us to count squarefrees}, Int. Math. Res. Not. (1998), no.~19, 991--1009.
+\bibitem[OAI]{OpenAI} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex}{The abc conjecture}, December 11, 2026, Theorem B.
+\end{thebibliography}
+\end{document}

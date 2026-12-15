@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this work."
+title: "Radicals and optimal LCM bounds for gaps between powerful integers"
+type: software
+version: "1.0.0"
+authors:
+  - name: "Excession"
+    website: "https://exsn.org"
+url: "https://exsn.org"
+license: MIT
+keywords:
+  - powerful numbers
+  - squarefull integers
+  - arithmetic progressions
+  - number theory
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "Excession"
+  title: "Radicals and optimal LCM bounds for gaps between powerful integers"
+  year: 2026
+  month: 12
+  notes: "Preprint with accompanying Lean development."

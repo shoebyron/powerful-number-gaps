@@ -1,0 +1,11 @@
+Version 1.0.0
+
+Initial public source package.
+
+The paper presents the reciprocal construction, radical estimate, optimality
+obstruction and fixed-length extension. It includes the comparison with
+Bajpai, Bennett and Chan. The optional geometric route is outside the paper.
+
+All Lean source files and pinned build inputs are unchanged from the
+validation snapshot. Documentation records the isolated core rebuild and
+the outstanding upstream linkage. No linked proof result is asserted.
